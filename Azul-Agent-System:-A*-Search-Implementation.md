@@ -22,20 +22,8 @@ Prioritizes states that lead to better board positions, reducing opponent advant
 Search depth is limited due to computational complexity, which may result in suboptimal choices.
 Heuristic relies on game-specific knowledge but may not fully capture more subtle gameplay strategies.
 
-# 2. Blind and Heuristic Search Algorithms
 
-As a comparison, blind search methods (uninformed) and heuristic search (informed) methods were tested. The heuristic search was tuned specifically for Azul by incorporating game-specific knowledge into the agent’s evaluation function. This heuristic helped the agent in completing rows and columns and avoiding penalties from floor tiles.
-
-## Heuristic Search Strengths:
-
-Improved decision-making by guiding the agent towards high-value states.
-Less reliant on randomness compared to other methods.
-
-## Heuristic Search Weaknesses:
-
-Tends to get stuck in local optima, especially when the heuristic is not well-tuned.
-
-# 3. Greedy Best-First Search
+# 2. Greedy Best-First Search
 
 Greedy Best-First Search was also explored as an alternative method to A* for planning actions based solely on the heuristic value (h). Unlike A*, Greedy Best-First Search only considers the immediate future state by selecting the action that looks most promising at each step without factoring in the cost so far (g).
 
@@ -51,7 +39,12 @@ May perform poorly in scenarios requiring deeper lookahead, as it can get stuck 
 
 # Agent Performance Comparison
 
-The following table compares the performance of different agent approaches under various gameplay scenarios. The agents were evaluated based on their average score and win rate across 100 games against a random-action agent and a human-inspired heuristic agent.
+The following table compares the performance of different agent approaches under various gameplay scenarios. The agents were evaluated based on win rate across 100 games against a random-action agent and a human-inspired heuristic agent.
+
+| Algorithm                | Strengths                         | Weaknesses                         | Performance (Win Rate vs random agent) |
+|--------------------------|-----------------------------------|------------------------------------|------------------------|
+| A* Search                 | Efficient pathfinding with custom heuristic | Struggles with large search space  | 75%    |
+| Greedy Best-First Search  | Faster decision-making            | Can be shortsighted, misses optimal solutions | 65%   |
 
 # Analysis
 
