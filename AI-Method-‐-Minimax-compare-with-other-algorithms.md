@@ -15,15 +15,14 @@ Minimax is a decision-making algorithm commonly used in two-player, turn-based g
 - The implementation includes pruning techniques (like alpha-beta pruning) to reduce computational load.
 
 #### Strengths:
-
-- Effective in competitive environments where both players act rationally.
-- Provides solid defense against suboptimal or aggressive opponent strategies.
-- Can account for opponent moves and adjust accordingly.
+- Optimal Decision-Making: The Minimax algorithm, enhanced by Alpha-Beta pruning, ensured the agent made the most effective decisions by evaluating the consequences of moves over several turns.
+- Adaptability: The agent dynamically adjusts its depth of search depending on the complexity of the game state, leading to better time management.
+- Performance Gains with Alpha-Beta Pruning: This allowed for significantly faster decision times without sacrificing the quality of the decisions.
 
 #### Weaknesses:
 
-- Computationally expensive, especially as the depth of the game tree increases.
-- Limited by the depth at which it can search within time constraints.
+- Heuristic Sensitivity: The quality of the Minimax decision heavily relies on the quality of the heuristic. A poorly tuned heuristic could lead to suboptimal gameplay.
+- Depth Limitation: To avoid exceeding time limits, we had to limit the search depth in scenarios with large action spaces, which might cause the agent to miss out on deeper strategic opportunities.
 
 ## A Search Algorithm*
 
@@ -73,8 +72,3 @@ The greedy algorithm is a simpler approach that always selects the move with the
 | A* Search         | 65                   | Efficient pathfinding, heuristic-driven          | Limited foresight, depends heavily on heuristic  |
 | Greedy            | 60                   | Fast decision-making, low computational cost     | Short-sighted, fails to anticipate opponent moves |
 | Random      | 50                   | Simple                              | Ineffective, lacks strategy                      |
-## Key Observations:
-
-- Minimax showed the highest win rate, particularly in scenarios where both players followed optimal strategies, but it was the slowest to compute due to the complexity of searching through deep game trees.
-- A Search* performed nearly as well as Minimax in terms of win rate but was more efficient in computation time when using a good heuristic.
-- Greedy Algorithm, while fast, often made poor long-term decisions, leading to more losses, particularly against Minimax and A* agents.
