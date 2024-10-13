@@ -9,7 +9,7 @@ This heuristic function evaluates the current state of the **Azul** game and ret
 round_num = (4 - len(game_state.bag) // 20)
 ```
 
-- **Purpose**: The game of Azul has 5 rounds, and this calculation estimates the current round based on the remaining number of tiles in the bag. As the bag becomes emptier, the game progresses towards the final rounds. The `round_num` influences how future bonuses are weighted, with later rounds giving less weight to long-term bonuses.
+- **Purpose**: This calculation estimates the current round based on the remaining number of tiles in the bag. As the bag becomes emptier, the game progresses towards the final rounds. The `round_num` influences how future bonuses are weighted, with later rounds giving less weight to long-term bonuses.
 
 ---
 
